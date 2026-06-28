@@ -1,0 +1,12 @@
+services:
+  tv-remote-ui:
+    build: .
+    image: tv-remote-ui
+    container_name: tv-remote-ui
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      # Point this at your device-gateway. nginx proxies /api here, so the
+      # phone only ever talks to this container (no CORS, no mixed content).
+      GATEWAY_URL: http://192.168.1.50:8080

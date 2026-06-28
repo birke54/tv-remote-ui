@@ -1,0 +1,37 @@
+# nginx config for serving the built PWA and proxying the gateway API.
+#
+# The browser only ever talks to THIS origin, so there is no CORS and no
+# HTTP/HTTPS mixed-content problem: nginx serves the static app and forwards
+# /api/* to the device-gateway on the LAN.
+#
+# Set GATEWAY_URL at runtime (see Dockerfile / docker-compose) to point at your
+# gateway, e.g. http://192.168.1.50:8080.
+
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Static assets + SPA fallback (any unknown path serves index.html).
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Never cache the service worker or the app shell, so updates land promptly.
+    location = /sw.js {
+        add_header Cache-Control "no-cache";
+    }
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # Proxy the gateway API. ${GATEWAY_URL} is substituted at container start.
+    location /api/ {
+        proxy_pass ${GATEWAY_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

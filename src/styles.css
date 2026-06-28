@@ -1,0 +1,243 @@
+:root {
+  --bg: #0b0f14;
+  --surface: #161c24;
+  --surface-active: #232c38;
+  --accent: #3b82f6;
+  --danger: #ef4444;
+  --text: #e6edf3;
+  --muted: #8b97a7;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  min-height: 100%;
+  /* Respect the iPhone notch / home indicator in standalone mode. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.screen {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.screen-header h1 {
+  font-size: 1.4rem;
+  margin: 0;
+  flex: 1;
+}
+
+.device-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 1rem;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.text-btn:disabled {
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid var(--danger);
+  color: #fecaca;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ---- Connect screen ---- */
+.device-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.device-row {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.device-row:active {
+  background: var(--surface-active);
+}
+
+.device-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.device-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---- Remote ---- */
+.row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.key {
+  flex: 1;
+  min-height: 60px;
+  background: var(--surface);
+  border: none;
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.06s ease, transform 0.06s ease;
+}
+
+.key:active {
+  background: var(--accent);
+  transform: scale(0.96);
+}
+
+.key-placeholder {
+  background: transparent;
+  pointer-events: none;
+}
+
+.power-btn {
+  background: var(--surface);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: var(--danger);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.power-btn:active {
+  background: var(--danger);
+  color: white;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 300px;
+  width: 100%;
+  margin: 8px auto;
+}
+
+.dpad .key {
+  aspect-ratio: 1;
+  min-height: 0;
+  font-size: 1.4rem;
+}
+
+.dpad .ok {
+  border-radius: 50%;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.playback .key {
+  min-height: 52px;
+  font-size: 1.2rem;
+}
+
+/* ---- Apps ---- */
+.apps h2 {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.app-tile {
+  background: var(--surface);
+  border: none;
+  border-radius: 14px;
+  color: var(--text);
+  padding: 18px 8px;
+  font-size: 0.9rem;
+  min-height: 72px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tile:active {
+  background: var(--surface-active);
+}
